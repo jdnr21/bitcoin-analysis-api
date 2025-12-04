@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitcoin Transaction Analysis System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <div class="logo-icon">₿</div>
+                <h1>Bitcoin Transaction Analysis</h1>
+            </div>
+            <p class="subtitle">Real-time fraud detection powered by Graph Neural Networks</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="content-grid">
+            <!-- Left Column: Transaction Form -->
+            <div class="card">
+                <h2>Analyze Transaction</h2>
+                <form id="transactionForm">
+                    <div class="form-group">
+                        <label for="sender">Sender Wallet</label>
+                        <input type="text" id="sender" placeholder="wallet_0" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="receiver">Receiver Wallet</label>
+                        <input type="text" id="receiver" placeholder="wallet_1" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="amount">Amount (BTC)</label>
+                        <input type="number" id="amount" step="0.001" min="0.001" placeholder="1.5" required>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">
+                        <span class="btn-text">Analyze Transaction</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </form>
+
+                <div class="quick-actions">
+                    <h3>Quick Actions</h3>
+                    <button class="btn-secondary" onclick="generateRandomTransaction()">Generate Random TX</button>
+                    <button class="btn-secondary" onclick="analyzeBatch()">Analyze Batch (10)</button>
+                </div>
+            </div>
+
+            <!-- Right Column: Results -->
+            <div class="card">
+                <h2>Analysis Results</h2>
+                <div id="results" class="results-container">
+                    <div class="empty-state">
+                        <div class="empty-icon">🔍</div>
+                        <p>No transactions analyzed yet</p>
+                        <p class="text-muted">Submit a transaction to see analysis results</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Dashboard -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-content">
+                    <h3>Total Analyzed</h3>
+                    <p class="stat-value" id="totalAnalyzed">0</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⚠️</div>
+                <div class="stat-content">
+                    <h3>Suspicious Detected</h3>
+                    <p class="stat-value" id="suspiciousCount">0</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-content">
+                    <h3>Normal Transactions</h3>
+                    <p class="stat-value" id="normalCount">0</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-content">
+                    <h3>Avg Risk Score</h3>
+                    <p class="stat-value" id="avgRisk">0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Powered by Graph Neural Networks & Reinforcement Learning</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

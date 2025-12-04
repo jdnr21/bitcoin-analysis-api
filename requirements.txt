@@ -1,0 +1,9 @@
+networkx
+numpy
+torch
+torch_geometric
+gymnasium
+stable-baselines3
+fastapi
+uvicorn[standard]
+python-multipart
